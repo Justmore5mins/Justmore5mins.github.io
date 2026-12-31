@@ -10,6 +10,15 @@
 
 }
 
+@layer base {
+  a:not(#btn){
+    @apply font-medium underline decoration-1 underline-offset-2;
+  }
+  section:not(#hero){
+    @apply mt-20;
+  }
+}
+
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: var(--font-sans);
