@@ -1,49 +1,125 @@
-<!<!DOCTYPE html>
-
+<!DOCTYPE html>
+<html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="index.css">
     <title>Justmore5mins 的小網站</title>
 </head>
-
 <body>
-    <div class="block" id="project" style="grid-area: b;">
-        <h1>專案</h1>
-    </div>
-        <div class="block" id="blog" style="grid-area: d;">
-        <h1>我的文章</h1>
-    </div>
-    <div class="block" id="aboutme" style="grid-area: a;">
-        <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="about me">
-        <div>
-            <h1>關於我</h1>
-            <p>ABOUT ME</p>
+    <main class="desktop-layout">
+        <div class="block project">
+            <h1>專案</h1>
+            <button class="card-trigger mobile-only" data-panel="project" aria-label="展開專案"></button>
         </div>
-    </div>
+        <div class="block blog">
+            <h1>我的文章</h1>
+            <button class="card-trigger mobile-only" data-panel="blog" aria-label="展開我的文章"></button>
+        </div>
+        <div class="block aboutme">
+            <button class="card-trigger" data-panel="aboutme" aria-label="展開關於我"></button>
+            <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="">
+            <div>
+                <h1>關於我</h1>
+                <p>ABOUT ME</p>
+            </div>
+        </div>
+        <div class="block name">
+            <img src="https://cdn.discordapp.com/avatars/1089467076273524816/147a6a31f8d958355543de928f9d529b.webp" alt="Justmore5mins 的頭像">
+            <div>
+                <h1>Justmore5mins</h1>
+                <p>一個透過專案發現自己的高中生</p>
+            </div>
+        </div>
+        <div class="block future">
+            <h1>近期規劃</h1>
+            <button class="card-trigger mobile-only" data-panel="future" aria-label="展開近期規劃"></button>
+        </div>
+        <div class="block friends">
+            <button class="card-trigger" data-panel="friends" aria-label="展開友站連結"></button>
+            <img src="https://cdn-icons-png.flaticon.com/512/4458/4458537.png" alt="">
+            <div>
+                <h1>友站連結</h1>
+                <p>FRIENDS</p>
+            </div>
+        </div>
+        <div class="block findme">
+            <h1>找到我</h1>
+            <button class="card-trigger" data-panel="findme" aria-label="展開找到我"></button>
+        </div>
 
-    <div class="block" id="name" style="grid-area: c;">
-        <img src="https://cdn.discordapp.com/avatars/1089467076273524816/147a6a31f8d958355543de928f9d529b.webp" alt="avator image" style="border-radius: 100%;">
-        <div>
-            <h1>Justmore5mins</h1>
-            <p>
-                一個透過專案發現自己的高中生
-            </p>
-        </div>
-    </div>
-       <div class="block" id="future" style="grid-area: e;">
-        <h1>近期規劃</h1>
-    </div>
+    </main>
 
-    <div class="block" id="friends" style="grid-area: f;">
-        <img src="https://cdn-icons-png.flaticon.com/512/4458/4458537.png" alt="友站">
-        <div>
-            <h1>友站連結</h1>
-            <p>FRIENDS</p>
+    <main class="mobile-layout">
+        <div class="block project">
+            <h1>專案</h1>
+            <button class="card-trigger" data-panel="project" aria-label="展開專案"></button>
         </div>
-    </div>
-    <div class="block" id="findme" style="grid-area: g;">
-        <h1>找到我</h1>
-    </div>
+        <div class="block blog">
+            <h1>我的文章</h1>
+            <button class="card-trigger" data-panel="blog" aria-label="展開我的文章"></button>
+        </div>
+        <div class="block aboutme">
+            <button class="card-trigger" data-panel="aboutme" aria-label="展開關於我"></button>
+            <img src="https://cdn-icons-png.flaticon.com/512/456/456212.png" alt="">
+            <div>
+                <h1>關於我</h1>
+                <p>ABOUT ME</p>
+            </div>
+        </div>
+        <div class="block name">
+            <img src="https://cdn.discordapp.com/avatars/1089467076273524816/147a6a31f8d958355543de928f9d529b.webp" alt="Justmore5mins 的頭像">
+            <div>
+                <h1>Justmore5mins</h1>
+                <p>一個透過專案發現自己的高中生</p>
+            </div>
+        </div>
+        <div class="block future">
+            <h1>近期規劃</h1>
+            <button class="card-trigger" data-panel="future" aria-label="展開近期規劃"></button>
+        </div>
+        <div class="block friends">
+            <button class="card-trigger" data-panel="friends" aria-label="展開友站連結"></button>
+            <img src="https://cdn-icons-png.flaticon.com/512/4458/4458537.png" alt="">
+            <div>
+                <h1>友站連結</h1>
+                <p>FRIENDS</p>
+            </div>
+        </div>
+        <div class="block findme">
+            <h1>找到我</h1>
+            <button class="card-trigger" data-panel="findme" aria-label="展開找到我"></button>
+        </div>
+
+    </main>
+
+    <dialog id="card-dialog" aria-labelledby="dialog-title">
+        <header class="dialog-header">
+            <h2 id="dialog-title"></h2>
+            <button type="button" id="dialog-close" autofocus>關閉 ×</button>
+        </header>
+        <div id="dialog-content"></div>
+    </dialog>
+
+    <!-- Edit these templates to add the expanded content for each card. -->
+    <template id="panel-aboutme" data-title="關於我">
+        <p>一個透過專案發現自己的高中生。</p>
+    </template>
+    <template id="panel-friends" data-title="友站連結">
+        <p>尚未新增友站連結。</p>
+    </template>
+    <template id="panel-findme" data-title="找到我">
+        <p>尚未新增聯絡方式。</p>
+    </template>
+    <template id="panel-project" data-title="專案">
+        <p>尚未新增專案。</p>
+    </template>
+    <template id="panel-blog" data-title="我的文章">
+        <p>尚未新增文章。</p>
+    </template>
+    <template id="panel-future" data-title="近期規劃">
+        <p>尚未新增規劃。</p>
+    </template>
+    <script src="index.js" defer></script>
 </body>
-
-
+</html>

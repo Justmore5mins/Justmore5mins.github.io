@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+TC:wght@100..900&display=swap');
+
+html, body{
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
+body{
+    background-color: #000;
+    color: #FFF;
+
+    font-family: "JetBrains Mono", "Noto Sans TC", sans-serif;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.25fr)
+        minmax(0, 1.5fr)
+        minmax(0, 1.25fr);
+
+    grid-template-rows: repeat(3, minmax(0, 1fr));
+
+    grid-template-areas:
+        "b a d"
+        "b c d"
+        "e f g";
+
+    width: 100%;
+    height: 100vh;
+    margin: 0;
+    padding: 10px;
+    box-sizing: border-box;
+    gap: 10px;
+}
+
+div.block{
+    border: 1px solid #ababab;
+    border-radius: 20px;
+    padding: 10px;
+    background-color: rgba(203, 203, 203, 0.3);
+
+    min-width: 0;
+    min-height: 0;
+    overflow: auto;
+    box-sizing: border-box;
+}
+
+h1 {
+    margin:  0;
+}
+
+div#name, div#friends, div#aboutme{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+
+    gap: 30px;
+}
+
+div.block img {
+    max-width: 30%;
+    max-height: 70%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+div#name h1, div#friends h1, div#aboutme h1{
+    font-size: 40px;
+}
+
+div#name {
+    container-type: inline-size;
+    gap: 12px;
+}
+
+div#name img {
+    flex: 0 0 25%;
+    width: 25%;
+    min-width: 0;
+    height: auto;
+}
+
+div#name > div {
+    min-width: 0;
+    flex: 1 1 0;
+    overflow-wrap: anywhere;
+}
+
+div#name h1 {
+    font-size: clamp(16px, 8cqi, 40px);
+}
+
+div#name p {
+     font-size: min(6cqi, 20px);
+     overflow-wrap: normal;
+}
+
+div#name p, div#friends p, div#aboutme p{
+    margin: 1rem 0;
+    font-size: 20px;
+    color: lightgray;
+}

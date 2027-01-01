@@ -1,75 +1,255 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Noto+Sans+TC:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
 
-html, body{
-    max-width: 100%;
-    overflow-x: hidden;
+:root {
+    color-scheme: dark;
+    --page: #202226;
+    --surface: #303339;
+    --border: #464a52;
+    --text: #f5f6f8;
+    --muted: #c4c7d0;
+    --accent: #b8c4f5;
+    --space: 12px;
+    --radius: 18px;
 }
 
-body{
-    background-color: #000;
-    color: #FFF;
+* {
+    box-sizing: border-box;
+}
 
-    font-family: "JetBrains Mono", "Noto Sans TC", sans-serif;
-
+body {
+    margin: 0;
+    min-height: 100vh;
+    height: 100dvh;
+    padding: var(--space);
     display: grid;
-    grid-template-columns:
-        minmax(0, 1.25fr)
-        minmax(0, 1.5fr)
-        minmax(0, 1.25fr);
-
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.5fr) minmax(0, 1.25fr);
     grid-template-rows: repeat(3, minmax(0, 1fr));
-
     grid-template-areas:
         "b a d"
         "b c d"
         "e f g";
+    gap: var(--space);
+    background: var(--page);
+    color: var(--text);
+    font-family: "JetBrains Mono", "Noto Sans TC", sans-serif;
+}
 
-    width: 100%;
-    height: 100vh;
-    margin: 0;
-    padding: 10px;
-    gap: 10px;
-    box-sizing: border-box;}
-
-div.block{
-    border: 3px solid white;
-    border-radius: 20px;
-    padding: 10px;
-    background-color: rgba(203, 203, 203, 0.3);
-
+.block {
+    position: relative;
     min-width: 0;
     min-height: 0;
     overflow: auto;
-    box-sizing: border-box;
+    padding: clamp(12px, 1.5vw, 24px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    box-shadow: 0 4px 12px rgb(0 0 0 / 10%);
 }
+
+.project { grid-area: b; }
+.blog { grid-area: d; }
+.aboutme { grid-area: a; }
+.name { grid-area: c; }
+.future { grid-area: e; }
+.friends { grid-area: f; }
+.findme { grid-area: g; }
 
 h1 {
-    margin:  0;
+    margin: 0;
+    font-size: clamp(20px, 2.4vw, 36px);
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
 }
 
-div#name, div#friends, div#aboutme{
+p {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: clamp(14px, 1.4vw, 20px);
+    line-height: 1.5;
+}
+
+.name, .friends, .aboutme {
     display: flex;
-    flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 30px;
-    object-fit: cover;
+    gap: clamp(10px, 1.4vw, 24px);
 }
 
-div.block img {
-    max-width: 30%;
+.name > div, .friends > div, .aboutme > div {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.block img {
+    display: block;
+    flex: 0 0 auto;
+    max-width: 25%;
     max-height: 70%;
     width: auto;
     height: auto;
     object-fit: contain;
 }
 
-div#name h1, div#friends h1, div#aboutme h1{
-    font-size: 40px;
+.name {
+    container-type: inline-size;
+    border-color: #616b88;
 }
 
-div#name p, div#frieds p, div#aboutme p{
-    margin: 1rem 0;
-    font-size: 20px;
-    color: lightgray;
+.name h1 {
+    font-size: clamp(16px, 8cqi, 36px);
+}
+
+.name img {
+    width: 25%;
+    border-radius: 50%;
+}
+
+.friends p, .aboutme p {
+    color: var(--accent);
+    font-size: 0.875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+}
+
+.card-trigger {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.card-trigger::after {
+    content: "↗";
+    position: absolute;
+    top: 10px;
+    right: 14px;
+    font-size: 16px;
+}
+
+.card-trigger:hover {
+    box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.card-trigger:focus-visible, #dialog-close:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+.desktop-layout {
+    display: contents;
+}
+
+.mobile-layout {
+    display: none;
+}
+
+.desktop-layout .mobile-only {
+    display: none;
+}
+
+#card-dialog {
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(1100px, 94vw);
+    max-width: none;
+    height: 90vh;
+    height: 90dvh;
+    max-height: none;
+    padding: clamp(18px, 3vw, 40px);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text);
+}
+
+#card-dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+}
+
+body:has(#card-dialog[open]) {
+    overflow: hidden;
+}
+
+.dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 16px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
+
+.dialog-header h2 {
+    margin: 0;
+    font-size: clamp(22px, 3vw, 36px);
+}
+
+#dialog-close {
+    padding: 8px 14px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--page);
+    color: var(--text);
+    font: inherit;
+    cursor: pointer;
+}
+
+@media (max-width: 760px) {
+    body {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: none;
+        grid-auto-rows: minmax(130px, auto);
+        grid-template-areas:
+            "e f"
+            "a a"
+            "c c"
+            "b d"
+            "g g";
+    }
+
+    .desktop-layout {
+        display: none;
+    }
+
+    .mobile-layout {
+        display: contents;
+    }
+
+    .name, .friends, .aboutme {
+        min-width: 0;
+        gap: 8px;
+    }
+
+    .block img {
+        flex: 0 1 25%;
+        width: 25%;
+        max-width: 64px;
+        min-width: 0;
+        height: auto;
+    }
+
+    .friends {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .friends img {
+        flex: 0 0 auto;
+    }
+
+    .name > div, .friends > div, .aboutme > div {
+        min-width: 0;
+        overflow-wrap: anywhere;
+    }
 }
